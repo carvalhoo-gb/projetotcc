@@ -1,0 +1,457 @@
+/* ========================================= */
+/* RESET E ESTILOS GERAIS                      */
+/* ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+    color: #343a40;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ========================================= */
+/* CABEÇALHO (AJUSTADO)                       */
+/* ========================================= */
+.main-header {
+    background-color: #eed7ae;
+    padding: 0 2rem;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(255, 255, 255, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    color: white;
+}
+
+.left-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.store-logo {
+    font-family: 'Teko', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+   text-shadow: 3px 3px #c9b490;
+}
+
+.logo {
+    height: 50px;
+    width: 50px;
+    border-radius: 50px;
+    box-shadow: 3px 3px #c9b490;
+    
+}
+/* ========================================= */
+/* MENU DE NAVEGAÇÃO COM DROPDOWN            */
+/* ========================================= */
+.main-nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+}
+
+.main-nav li {
+    position: relative; /* Essencial para o posicionamento do submenu */
+    margin-left: 1.5rem; /* Espaçamento entre os itens principais do menu */
+}
+
+.main-nav > ul > li > a {
+    display: block;
+    padding: 10px 5px;
+    color: #495057;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.main-nav > ul > li > a:hover {
+    color: #007bff;
+}
+
+/* Submenu Dropdown (Oculto por padrão) */
+.submenu {
+    list-style: none;
+    margin: 0;
+    padding: 10px 0; /* Espaçamento interno vertical */
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    top: 130%; /* Posição um pouco abaixo para não colar no menu */
+    right: 0;  /* Alinha o submenu à direita do item pai */
+    width: 200px;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+/* Exibe o submenu quando o mouse está sobre o 'li' pai */
+.main-nav li:hover > .submenu {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.submenu li a {
+    display: block;
+    padding: 10px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.submenu li a:hover {
+    background-color: #f1f3f5;
+}
+
+
+/* ========================================= */
+/* SEÇÃO DE DESTAQUE (BANNER)                */
+/* ========================================= */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 50vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("imagens/praia-grande.jpg");;
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    padding: 2rem;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* ========================================= */
+/* GALERIA DE PRODUTOS                       */
+/* ========================================= */
+.page-title {
+    text-align: center;
+    margin: 3rem 0;
+    font-size: 2.5rem;
+    color: #343a40;
+    font-weight: 600;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding-bottom: 4rem;
+}
+
+.product-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Faz esta área crescer para empurrar o botão para baixo */
+}
+
+.product-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #212529;
+}
+
+.product-info .price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+.product-info .description {
+    font-size: 0.9rem;
+    color: #6c757d;
+    flex-grow: 1; /* Ocupa o espaço disponível */
+    margin-bottom: 1.5rem;
+}
+
+.buy-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.buy-button:hover {
+    background-color: #218838;
+}
+
+/* ========================================= */
+/* RODAPÉ                                    */
+/* ========================================= */
+.main-footer {
+    background-color: #343a40;
+    color: #f8f9fa;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+/* =================================================== */
+/* NOVO DESIGN "SPLIT-SCREEN" PARA CADASTRO DE PRODUTO */
+/* =================================================== */
+
+/* Container principal que divide a tela */
+.split-screen-container {
+    display: grid;
+    grid-template-columns: 400px 1fr; /* Coluna esquerda fixa, direita flexível */
+    min-height: 100vh;
+}
+
+/* Painel Esquerdo (Branding) */
+.split-panel-left {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem;
+    background-image:
+        radial-gradient(circle at 10% 90%, rgba(0, 123, 255, 0.15), transparent 30%),
+        radial-gradient(circle at 90% 10%, rgba(0, 123, 255, 0.15), transparent 40%);
+}
+
+.split-panel-left .brand-logo a {
+    font-family: 'Teko', sans-serif;
+    font-size: 3rem;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.split-panel-left .brand-tagline h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+}
+
+.split-panel-left .brand-tagline p {
+    font-size: 1rem;
+    color: #adb5bd;
+    max-width: 300px;
+}
+
+/* Painel Direito (Formulário) */
+.split-panel-right {
+    background-color: #ffffff;
+    padding: 4rem;
+    overflow-y: auto; /* Adiciona scroll se o formulário for muito grande */
+}
+
+.form-content {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.form-content h2 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+}
+
+.form-content p {
+    font-size: 1.1rem;
+    color: #6c757d;
+    margin-bottom: 3rem;
+}
+
+.modern-form-group {
+    position: relative;
+    margin-bottom: 2.5rem; 
+}
+
+.modern-form-group label {
+    display: block; 
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6c757d;
+    margin-bottom: 0.75rem; 
+}
+
+/* Estilo de input "underline" */
+.modern-input {
+    width: 100%;
+    border: 0;
+    border-bottom: 2px solid #ced4da; /* Linha inferior */
+    background: none;
+    padding: 10px 0;
+    font-size: 1.2rem;
+    color: #343a40;
+    transition: border-color 0.3s;
+}
+
+.modern-input:focus {
+    outline: none;
+    border-bottom-color: #007bff;
+}
+
+.modern-textarea {
+    min-height: 100px;
+    resize: none;
+}
+
+/* Estilo de Upload */
+.modern-file-upload {
+    border: 2px dashed #ced4da;
+    border-radius: 8px;
+    padding: 1rem; /* <<< LINHA ALTERADA: Reduzido de 2rem para 1rem para diminuir a caixa. */
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+.modern-file-upload:hover {
+    border-color: #007bff;
+    background-color: #f8f9fa;
+}
+.modern-file-upload input[type="file"] { display: none; }
+.modern-file-upload strong { color: #007bff; }
+#modern-file-name {
+    margin-top: 1rem;
+    font-weight: 500;
+    color: #28a745;
+}
+
+/* Botão de Envio */
+.modern-submit-button {
+    width: 100%;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.modern-submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.25);
+}
+/* ========================================= */
+/* RESPONSIVIDADE PARA TELAS MENORES         */
+/* ========================================= */
+
+/* Media Query para tablets e telas menores (abaixo de 992px) */
+@media (max-width: 992px) {
+
+    /* Muda o layout de 2 colunas para 1 coluna */
+    .split-screen-container {
+        grid-template-columns: 1fr; /* Agora só existe uma coluna */
+    }
+
+    .split-panel-left {
+        min-height: auto; /* Remove a altura mínima de tela cheia */
+        text-align: center; /* Centraliza o texto no painel superior */
+        justify-content: center;
+        padding: 2rem;
+    }
+
+    .split-panel-left .brand-tagline p {
+        margin: 0 auto; /* Centraliza o parágrafo */
+    }
+
+    .split-panel-right {
+        padding: 2rem; /* Diminui o padding para telas menores */
+    }
+
+    .form-content h2 {
+        font-size: 1.8rem; /* Ajusta o tamanho da fonte do título */
+    }
+}
+/* ========================================= */
+/* MENSAGENS DE FEEDBACK (SUCESSO/ERRO)    */
+/* ========================================= */
+
+.form-message {
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    text-align: center;
+}
+
+.form-message.success {
+    background-color: #d4edda; /* Fundo verde claro */
+    border-color: #c3e6cb;
+    color: #155724; /* Texto verde escuro */
+}
+
+.form-message.error {
+    background-color: #f8d7da; /* Fundo vermelho claro */
+    border-color: #f5c6cb;
+    color: #721c24; /* Texto vermelho escuro */
+}
